@@ -29,8 +29,8 @@ test = [
     # Pins Home Assistant itself (and pytest, syrupy…) to a consistent, released set.
     "pytest-homeassistant-custom-component==0.13.375",
 ]
-lint = ["ruff==0.17.7"]
-typing = ["mypy==2.4.1"]
+lint = ["ruff==0.17.8"]
+typing = ["mypy==2.5.0"]
 dev = [
     { include-group = "test" },
     { include-group = "lint" },
