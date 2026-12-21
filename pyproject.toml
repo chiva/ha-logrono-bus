@@ -20,6 +20,20 @@ exclude-newer = "2 days"
 exclude-newer-package = { logrono-bus = false }
 package = false
 default-groups = ["dev"]
+# The harness's mock_bluetooth_adapters fixture patches habluetooth internals on every test, but
+# the stack reaches us only as `habluetooth>=4.0` through home-assistant-bluetooth: left free, lock
+# maintenance follows it to releases that drop what the fixture patches (habluetooth 10 removed
+# recover_adapter and errored every test at setup). Constrained to
+# homeassistant/package_constraints.txt for the core the harness pins; bump them with it.
+constraint-dependencies = [
+    "bleak==3.0.2",
+    "bleak-retry-connector==4.7.1",
+    "bluetooth-adapters==2.4.0",
+    "bluetooth-auto-recovery==1.6.4",
+    "bluetooth-data-tools==1.29.24",
+    "dbus-fast==5.0.22",
+    "habluetooth==7.1.2",
+]
 
 [dependency-groups]
 # Must match custom_components/logrono_bus/manifest.json "requirements" (Renovate keeps both in step).
